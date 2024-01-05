@@ -116,7 +116,16 @@ in
       restartTriggers = [ cfg.package.out ];
       reloadTriggers = [
         config.environment.etc."polkit-1/rules.d/10-nixos.rules".source
-        config.system.path
+        (pkgs.runCommand "polkit-paths"
+          {
+            __contentAddressed = true;
+          }
+          ''
+            mkdir -p $out/etc $out/share
+            cp -r ${config.system.path}/etc/polkit-1/ $out/etc
+            cp -r ${config.system.path}/share/polkit-1 $out/share
+          ''
+        )
       ];
       serviceConfig.ExecStart = [
         # nuke default ExecStart
