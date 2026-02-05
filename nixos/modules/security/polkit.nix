@@ -118,7 +118,6 @@ in
         config.environment.etc."polkit-1/rules.d/10-nixos.rules".source
         (pkgs.runCommand "polkit-paths"
           {
-            __contentAddressed = true;
           }
           ''
             mkdir -p $out/etc $out/share
