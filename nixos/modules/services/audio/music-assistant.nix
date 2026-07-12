@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  options,
   pkgs,
   utils,
   ...
@@ -195,7 +196,11 @@ in
         };
       };
 
-      music-assistant.providers = cfg.package.builtinProviders;
+      music-assistant = {
+        # do not loose --config default flag when supplying custom flags and loose the database
+        extraOptions = options.services.music-assistant.extraOptions.default;
+        providers = cfg.package.builtinProviders;
+      };
     };
 
     systemd.services.music-assistant = {
