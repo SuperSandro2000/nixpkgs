@@ -11,7 +11,6 @@ buildPythonPackage (finalAttrs: {
   pname = "pydantic-monty-runtime";
   inherit (pydantic-monty_1) version src;
   pyproject = true;
-  __structuredAttrs = true;
 
   # `&mut Box<[T; N]>` is not `IntoIterator` with the packaged Rust,
   # although upstream declares `rust-version = "1.96"`

@@ -54,7 +54,6 @@ buildPythonPackage (finalAttrs: {
   inherit (fastmcp) version src;
   sourceRoot = "${finalAttrs.src.name}/fastmcp_slim";
   pyproject = true;
-  __structuredAttrs = true;
 
   build-system = [
     hatchling
