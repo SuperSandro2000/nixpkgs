@@ -1,7 +1,7 @@
 # Do not edit manually, run ./update-providers.py
 
 {
-  version = "2.11.0b11";
+  version = "2.11.0b14";
   builtinProviders = [
     "builtin"
     "coverartarchive"
@@ -276,8 +276,6 @@
       ];
     qobuz = _: [
     ];
-    qqmusic = _: [
-    ]; # missing qqmusic-api-python
     radio_playlist = _: [
     ];
     radiobrowser =
@@ -450,7 +448,6 @@
     "kion_music"
     "lifx_entertainment"
     "nicovideo"
-    "qqmusic"
     "samsung_wam"
     "siriusxm"
     "yandex_music"
