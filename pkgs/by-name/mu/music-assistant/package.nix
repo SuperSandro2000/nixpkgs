@@ -26,10 +26,10 @@ let
       music-assistant-frontend = final.callPackage ./frontend.nix { };
 
       music-assistant-models = prev.music-assistant-models.overridePythonAttrs (oldAttrs: {
-        version = "1.1.251";
+        version = "1.1.255";
 
         src = oldAttrs.src.override {
-          hash = "sha256-XD8/RADymU4x9dZaEy6AQNCHZcTTE6QS5bPDZ2WrhD8=";
+          hash = "sha256-a7esxvW95EbImfIdQQFJV7kY7sEYXzrV6w4PDrT3bbU=";
         };
       });
 
@@ -53,14 +53,14 @@ let
 in
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "music-assistant";
-  version = "2.11.0b11";
+  version = "2.11.0b14";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "music-assistant";
     repo = "server";
     tag = finalAttrs.version;
-    hash = "sha256-a6pnUKd1sKGtqxf3PQShy22bqatO/QuIypQwgWpJly0=";
+    hash = "sha256-yGXerK+Mahg3Rk92399xhkzWc4ozG0dvJk1mvGorDXo=";
   };
 
   patches = [
@@ -285,7 +285,6 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "tests/providers/kion_music"
     "tests/providers/lifx_entertainment"
     "tests/providers/nicovideo"
-    "tests/providers/qqmusic"
     "tests/providers/samsung_wam"
     "tests/providers/siriusxm"
     "tests/providers/yandex_music"
