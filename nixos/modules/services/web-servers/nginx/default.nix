@@ -1629,7 +1629,7 @@ in
                   ''
                     (
                       umask 077
-                      ${lib.getExe pkgs.openssl_4_0} ech \
+                      ${lib.getExe pkgs.openssl_4_1} ech \
                         -public_name "${cfg.encryptedClientHello.publicName}" \
                         -out "${cfg.encryptedClientHello.configFile}"
                     )
