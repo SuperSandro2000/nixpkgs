@@ -168,6 +168,26 @@ index da6ae3f45..1c5936eac 100644
              "-y",
              "-f",
              "lavfi",
+diff --git a/tests/controllers/streams/test_file_stream_route.py b/tests/controllers/streams/test_file_stream_route.py
+--- a/tests/controllers/streams/test_file_stream_route.py
++++ b/tests/controllers/streams/test_file_stream_route.py
+@@ -2019,7 +2019,7 @@ async def _encode_mp3(pcm: bytes, pcm_format: AudioFormat = PCM_16) -> bytes:
+     :param pcm_format: Format of the audio.
+     """
+     process = await asyncio.create_subprocess_exec(
+-        "ffmpeg",
++        "@ffmpeg@",
+         "-loglevel",
+         "error",
+         *("-f", pcm_format.content_type.value, "-ar", str(pcm_format.sample_rate), "-ac", "2"),
+@@ -2236,6 +2236,6 @@ async def _decode_mp3(mp3: bytes) -> np.ndarray[Any, np.dtype[np.int16]]:
+     :param mp3: The MP3.
+     """
+     process = await asyncio.create_subprocess_exec(
+-        "ffmpeg",
++        "@ffmpeg@",
+         *("-loglevel", "error", "-xerror", "-err_detect", "explode"),
+         *("-f", "mp3", "-i", "-", "-f", "s16le", "-"),
 diff --git a/tests/helpers/test_dsd_conversion.py b/tests/helpers/test_dsd_conversion.py
 index 96e6fef4e..8009b13db 100644
 --- a/tests/helpers/test_dsd_conversion.py
