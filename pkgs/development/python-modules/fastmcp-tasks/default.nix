@@ -18,7 +18,6 @@ buildPythonPackage (finalAttrs: {
   inherit (fastmcp) version src;
   sourceRoot = "${finalAttrs.src.name}/fastmcp_tasks";
   pyproject = true;
-  __structuredAttrs = true;
 
   build-system = [
     hatchling
