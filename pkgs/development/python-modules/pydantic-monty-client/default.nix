@@ -25,7 +25,6 @@ buildPythonPackage (finalAttrs: {
     cargoRoot
     ;
   pyproject = true;
-  __structuredAttrs = true;
 
   sourceRoot = "${finalAttrs.src.name}/crates/monty-python";
 

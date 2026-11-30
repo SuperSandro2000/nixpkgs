@@ -30,7 +30,6 @@ buildPythonPackage (finalAttrs: {
   pname = "fastmcp";
   version = "4.1.3";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "PrefectHQ";
