@@ -52,11 +52,10 @@ buildPythonPackage (
 
     dependencies = [
       daemonize
-      dbus-python
-      pygobject3
+      dbus-python.out
+      pygobject3.out
       pyudev
       setproctitle
-      notify2
       libnotify
     ];
 
