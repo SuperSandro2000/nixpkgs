@@ -49,9 +49,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
   build-system = with python3Packages; [ setuptools ];
 
   dependencies = with python3Packages; [
-    dbus-python
-    pyqt6
-    pyqt6-webengine
+    dbus-python.out
+    pyqt6.out
+    pyqt6-webengine.out
     pyqt6-sip
   ];
 
