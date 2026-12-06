@@ -70,7 +70,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
       markdown
       mutagen
       pyjwt
-      pyqt6
+      pyqt6.out
+      pyqt6-sip
       pygit2
       pyyaml
       tomlkit
