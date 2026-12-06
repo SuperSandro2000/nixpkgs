@@ -32,7 +32,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     jellyfin-apiclient-python
     python3Packages.mpv
     pillow
-    pygobject3
+    pygobject3.out
     python-mpv-jsonipc
     requests
 
