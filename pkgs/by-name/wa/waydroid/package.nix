@@ -42,10 +42,10 @@ python3Packages.buildPythonApplication rec {
   ];
 
   propagatedBuildInputs = with python3Packages; [
-    dbus-python
+    dbus-python.out
     gbinder-python
     pyclip
-    pygobject3
+    pygobject3.out
   ];
 
   dontUseSetuptoolsBuild = true;
