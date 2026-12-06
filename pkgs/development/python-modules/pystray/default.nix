@@ -51,7 +51,7 @@ buildPythonPackage rec {
   propagatedBuildInputs = [
     pillow
     six
-    pygobject3
+    pygobject3.out
     gtk3
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
