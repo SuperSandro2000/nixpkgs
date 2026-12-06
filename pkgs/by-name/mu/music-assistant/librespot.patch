@@ -1,5 +1,5 @@
 diff --git a/music_assistant/providers/spotify/helpers.py b/music_assistant/providers/spotify/helpers.py
-index 04d3db77f..3436943ba 100644
+index 32b0579..fad2dc4 100644
 --- a/music_assistant/providers/spotify/helpers.py
 +++ b/music_assistant/providers/spotify/helpers.py
 @@ -11,6 +11,7 @@
@@ -10,22 +10,24 @@ index 04d3db77f..3436943ba 100644
  from typing import TYPE_CHECKING, Any
  
  from aiohttp import web
-@@ -64,14 +65,9 @@
+@@ -64,16 +65,11 @@ async def check_librespot(librespot_path: str) -> str | None:
          except OSError:
              return None
  
 -    base_path = os.path.join(os.path.dirname(__file__), "bin")
 -    system = platform.system().lower().replace("darwin", "macos")
 -    architecture = platform.machine().lower()
--
--    if librespot_binary := await check_librespot(
--        os.path.join(base_path, f"librespot-{system}-{architecture}")
--    ):
--        return librespot_binary
 +    if librespot_path := which("librespot"):
 +        if librespot_binary := await check_librespot(librespot_path):
 +            return librespot_binary
  
+-    if librespot_binary := await check_librespot(
+-        os.path.join(base_path, f"librespot-{system}-{architecture}")
+-    ):
+-        return librespot_binary
+-
 -    msg = f"Unable to locate Librespot for {system}/{architecture}"
 +    msg = "Unable to locate Librespot"
      raise RuntimeError(msg)
+ 
+ 

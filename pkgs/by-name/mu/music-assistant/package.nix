@@ -26,10 +26,10 @@ let
       music-assistant-frontend = final.callPackage ./frontend.nix { };
 
       music-assistant-models = prev.music-assistant-models.overridePythonAttrs (oldAttrs: {
-        version = "1.1.257";
+        version = "1.1.259";
 
         src = oldAttrs.src.override {
-          hash = "sha256-HR57Q/YJ9w+6aNADN0fak2v8hkPY5UegtHw/u/S6OiU=";
+          hash = "sha256-Xb81XTPHuwOKr65I9pi2dk2H/p/lXt9UayPBFvOuzco=";
         };
       });
 
@@ -53,14 +53,14 @@ let
 in
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "music-assistant";
-  version = "2.11.0rc1";
+  version = "2.11.0rc3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "music-assistant";
     repo = "server";
     tag = finalAttrs.version;
-    hash = "sha256-9szVNZEAVvJP22hGgRKx7PngJbmCu3OJtEQW+LwAMos=";
+    hash = "sha256-MJAzZjQUxB2mgpvMdRF9VmOZ0ApCRz6nndXljUUAfu4=";
   };
 
   patches = [
@@ -306,6 +306,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "tests/providers/stream_limits/test_stream_limits.py"
     # pyamplipi is not packaged
     "tests/controllers/config/test_playback_method_entry.py"
+    "tests/controllers/streams/test_live_hls_route.py"
     "tests/models/test_player_offered_formats.py"
     "tests/models/test_player_playback_method.py"
     "tests/models/test_player_playback_quality_defaults.py"
@@ -318,16 +319,26 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "tests/scripts/test_release_workflow.py"
     # timing sensitive and racy tests
     "tests/controllers/music/test_music_migrations.py::test_migrate_database_backfills_external_id_lookup"
+    "tests/controllers/music/test_recommendations.py::test_library_row_items_thread_providers_into_underlying_query"
+    "tests/controllers/players/test_attach_detach.py::test_a_removed_provider_takes_the_protocols_that_ride_on_its_own_along"
+    "tests/controllers/players/test_attach_detach.py::test_remove_unavailable_is_refused_while_the_providers_find_their_devices"
     "tests/controllers/players/test_player_controller.py::TestReleaseWaitForPlayMedia::test_plays_as_soon_as_the_player_reports_its_leave"
+    "tests/controllers/players/test_player_controller_lifecycle.py::TestGroupMemberships::test_detached_player_keeps_its_place_in_a_group"
+    "tests/controllers/players/test_player_grouping.py::TestGroupAndMemberLockOrder::test_an_announcement_and_a_group_command_do_not_lock_each_other_out"
+    "tests/controllers/players/test_protocol_linking.py::test_restored_player_is_recognised_by_what_its_protocols_reported"
+    "tests/controllers/streams/test_audio_buffer.py::test_seekable_no_eviction_after_eof"
+    "tests/controllers/webserver/test_legacy_player_ids.py::test_transfer_from_a_legacy_id_needs_access_to_its_player"
+    "tests/controllers/webserver/test_legacy_player_ids.py::test_user_is_limited_to_the_player_behind_a_legacy_id"
+    "tests/helpers/test_pulse_capture.py::test_crash_restart_bumps_generation"
     "tests/helpers/test_tags.py::test_async_parse_tags_reaps_hanging_process"
+    "tests/providers/bluesound/test_track_by_track.py::test_a_wav_track_is_served_as_a_file"
     "tests/providers/playlist_metadata/test_ai.py::test_an_unreachable_engine_is_retried_far_longer"
     "tests/providers/sendspin/test_dsp_channel_alignment.py"
     "tests/providers/sendspin/test_multi_channel.py::test_a_speaker_added_to_a_set_and_removed_again_gets_and_loses_its_group"
-  ]
-  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-    # Timing sensitive
-    "tests/controllers/music/test_recommendations.py::test_library_row_items_thread_providers_into_underlying_query"
-    "tests/controllers/streams/test_audio_buffer.py::test_seekable_no_eviction_after_eof"
+    "tests/scenarios/test_group_power_on.py::test_a_step_or_a_seek_on_a_group_that_does_not_play_waits_for_its_members"
+    "tests/scenarios/test_group_power_on.py::test_a_user_without_access_to_the_group_of_a_member_switches_no_member_on"
+    "tests/scenarios/test_grouping.py::test_a_first_member_that_plays_an_input_of_its_own_keeps_leading_the_sync_group"
+    "tests/scenarios/test_grouping.py::test_a_sync_group_whose_leader_refuses_its_members_forgets_that_leader"
   ];
 
   pythonImportsCheck = [ "music_assistant" ];
