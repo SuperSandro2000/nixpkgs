@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "music-assistant-frontend";
-  version = "2.17.392";
+  version = "2.17.393";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "music-assistant";
     repo = "frontend";
     tag = finalAttrs.version;
-    hash = "sha256-zE0qUPVqyDj0EfypWuHnB/fBJSMzgheijn4v8Zar2d0=";
+    hash = "sha256-wApNR1ZqjJvYsVrGnHAgz3omJy1PwzwQDlSa1rcVcCY=";
   };
 
   nativeBuildInputs = [
