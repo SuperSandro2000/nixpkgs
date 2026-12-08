@@ -5,6 +5,7 @@
   defusedxml,
   epaper-dithering,
   fetchFromGitHub,
+  fetchpatch,
   fetchPnpmDeps,
   home-assistant,
   nodejs,
@@ -27,6 +28,19 @@ buildHomeAssistantComponent (finalAttrs: {
     hash = "sha256-A9lGBQ45SO7Ib1GYbElgc5SP0yIZAcAqLPgFbG1Iiao=";
   };
 
+  # Home Assistant 2026.12 compatibility: https://github.com/cryptomilk/hass-eink-dashboard/pull/178
+  patches = [
+    (fetchpatch {
+      url = "https://github.com/cryptomilk/hass-eink-dashboard/commit/f4ce1e8e3a1df46657b277b20e2f8c370d43a9b1.patch";
+      excludes = [ "uv.lock" ];
+      hash = "sha256-i/5ha3Ka1h9ZA2dV6nlvVXmJguZ2q6G0beeMmK2Z9/w=";
+    })
+    (fetchpatch {
+      url = "https://github.com/cryptomilk/hass-eink-dashboard/commit/a25572899289ebf90390b8a3900a0e4ce4b7e423.patch";
+      hash = "sha256-YLUX+bCK2r0WftdViGssDC77mZQ7Te6JtTY+ZfFTJqU=";
+    })
+  ];
+
   pnpmRoot = "custom_components/eink_dashboard/frontend";
 
   pnpmDeps = fetchPnpmDeps {
@@ -40,12 +54,6 @@ buildHomeAssistantComponent (finalAttrs: {
     fetcherVersion = 4;
     hash = "sha256-lFXzitYX/gqP1lTh5/t6YTHkjM/ZoeqBC2Hsnh36ixI=";
   };
-
-  postPatch = ''
-    for file in tests/*.py; do
-      sed -i 's/pytest_homeassistant_custom_component/pytest_homeassistant/g' "$file"
-    done
-  '';
 
   nativeBuildInputs = [
     nodejs
