@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "airplay-cli";
   # nixpkgs-update: no auto update
   # updated together with music-assistant
-  version = "0.5.23";
+  version = "0.5.24";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
     # https://github.com/music-assistant/server/blob/stable/Dockerfile#L7
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-Ljws+La6dc+WivJGPPomtiAGaOmNnswz/D9vTL9uER8=";
+    hash = "sha256-5UGnhxK9Xkw5g5EeOubH1R6/uynPlf/dI0eLhi9byaY=";
   };
 
   postPatch = ''
