@@ -26,10 +26,10 @@ let
       music-assistant-frontend = final.callPackage ./frontend.nix { };
 
       music-assistant-models = prev.music-assistant-models.overridePythonAttrs (oldAttrs: {
-        version = "1.1.259";
+        version = "1.1.260";
 
         src = oldAttrs.src.override {
-          hash = "sha256-Xb81XTPHuwOKr65I9pi2dk2H/p/lXt9UayPBFvOuzco=";
+          hash = "sha256-ucTI/efzPjyY5QOtKnnm3m8ZDR0ph9y3blTltQUm3XM=";
         };
       });
 
@@ -53,14 +53,14 @@ let
 in
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "music-assistant";
-  version = "2.11.0rc3";
+  version = "2.11.0rc4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "music-assistant";
     repo = "server";
     tag = finalAttrs.version;
-    hash = "sha256-MJAzZjQUxB2mgpvMdRF9VmOZ0ApCRz6nndXljUUAfu4=";
+    hash = "sha256-zvmLJOKR1dreoLITfLaxiZjUpbberMd2Ga3FLNe9Ha4=";
   };
 
   patches = [
@@ -247,6 +247,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       "plex"
       "plex_connect"
       "profiler"
+      "radiobrowser"
       "roku_media_assistant"
       "sendspin"
       "smart_fades"
@@ -310,6 +311,10 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "tests/models/test_player_offered_formats.py"
     "tests/models/test_player_playback_method.py"
     "tests/models/test_player_playback_quality_defaults.py"
+    # Upstream expects radios 0.3.2, but nixpkgs has 2.x
+    "tests/controllers/provider_proxy/test_radiobrowser.py"
+    "tests/controllers/provider_proxy/test_routes.py"
+    "tests/providers/radiobrowser/test_requests.py"
     # Our patches break those tests
     "tests/helpers/test_util.py::TestLoadProviderModule"
     "tests/providers/airplay/test_helpers.py::test_get_cli_binary_uses_release_asset_name"
@@ -322,6 +327,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "tests/controllers/music/test_recommendations.py::test_library_row_items_thread_providers_into_underlying_query"
     "tests/controllers/players/test_attach_detach.py::test_a_removed_provider_takes_the_protocols_that_ride_on_its_own_along"
     "tests/controllers/players/test_attach_detach.py::test_remove_unavailable_is_refused_while_the_providers_find_their_devices"
+    "tests/controllers/players/test_identity.py::test_protocol_is_found_by_its_id_also_when_that_is_a_legacy_id"
     "tests/controllers/players/test_player_controller.py::TestReleaseWaitForPlayMedia::test_plays_as_soon_as_the_player_reports_its_leave"
     "tests/controllers/players/test_player_controller_lifecycle.py::TestGroupMemberships::test_detached_player_keeps_its_place_in_a_group"
     "tests/controllers/players/test_player_grouping.py::TestGroupAndMemberLockOrder::test_an_announcement_and_a_group_command_do_not_lock_each_other_out"
@@ -331,6 +337,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "tests/controllers/webserver/test_legacy_player_ids.py::test_user_is_limited_to_the_player_behind_a_legacy_id"
     "tests/helpers/test_pulse_capture.py::test_crash_restart_bumps_generation"
     "tests/helpers/test_tags.py::test_async_parse_tags_reaps_hanging_process"
+    "tests/providers/airplay/test_stream_session.py::test_an_apple_tv_that_misses_a_flush_or_its_start_is_added_once_more"
     "tests/providers/bluesound/test_track_by_track.py::test_a_wav_track_is_served_as_a_file"
     "tests/providers/playlist_metadata/test_ai.py::test_an_unreachable_engine_is_retried_far_longer"
     "tests/providers/sendspin/test_dsp_channel_alignment.py"
@@ -339,6 +346,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "tests/scenarios/test_group_power_on.py::test_a_user_without_access_to_the_group_of_a_member_switches_no_member_on"
     "tests/scenarios/test_grouping.py::test_a_first_member_that_plays_an_input_of_its_own_keeps_leading_the_sync_group"
     "tests/scenarios/test_grouping.py::test_a_sync_group_whose_leader_refuses_its_members_forgets_that_leader"
+    "tests/scenarios/test_power_control.py::test_a_plug_switched_on_elsewhere_lets_the_startup_time_run"
   ];
 
   pythonImportsCheck = [ "music_assistant" ];
