@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "chardet";
-  version = "7.6.0";
+  version = "7.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "chardet";
     repo = "chardet";
     tag = finalAttrs.version;
-    hash = "sha256-7xloMYaoAB1uwj4/5KK8PFd/mjXTgMFjS0SGW7Rrynw=";
+    hash = "sha256-AwyQ5+vNMINdkJBHHq8dBa4br3TA4hpYMK9E82zrC6U=";
   };
 
   build-system = [
@@ -31,10 +31,11 @@ buildPythonPackage (finalAttrs: {
   preCheck = ''
     ln -s ${
       fetchFromGitHub {
+        name = "chardet-test-data-${finalAttrs.version}";
         owner = "chardet";
         repo = "test-data";
         tag = finalAttrs.version;
-        hash = "sha256-kgD/fCxVuxgn6x2JVf4ij8ptzRi7AfqswccQ0akWL0s=";
+        hash = "sha256-JZjRfUb+8a1crXbCxmcT2ZzWvNt+Ln6fM0c18kUrDsY=";
       }
     } tests/data
   '';
