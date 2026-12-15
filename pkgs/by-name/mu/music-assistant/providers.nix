@@ -1,7 +1,7 @@
 # Do not edit manually, run ./update-providers.py
 
 {
-  version = "2.11.0rc5";
+  version = "2.11.0rc10";
   builtinProviders = [
     "builtin"
     "coverartarchive"
@@ -118,10 +118,6 @@
     ];
     fanarttv = _: [
     ];
-    fastmcp_server =
-      ps: with ps; [
-        fastmcp
-      ];
     feiniu_music = _: [
     ];
     filesystem_google_drive =
@@ -206,11 +202,6 @@
       ps: with ps; [
         python-mpd2
       ];
-    msx_bridge =
-      ps: with ps; [
-        pydantic
-        segno
-      ];
     music_quiz = _: [
     ];
     musicbrainz = _: [
@@ -276,6 +267,8 @@
       ];
     qobuz = _: [
     ];
+    qqmusic = _: [
+    ]; # missing qqmusic-api-python
     radio_playlist = _: [
     ];
     radiobrowser =
@@ -412,8 +405,6 @@
       ps: with ps; [
         segno
       ]; # missing yandex-music, ya-passport-auth
-    yandex_smarthome = _: [
-    ]; # missing ya-passport-auth, ya-dialogs-api
     yandex_station =
       ps: with ps; [
         segno
@@ -448,10 +439,10 @@
     "kion_music"
     "lifx_entertainment"
     "nicovideo"
+    "qqmusic"
     "samsung_wam"
     "siriusxm"
     "yandex_music"
-    "yandex_smarthome"
     "yandex_station"
     "yandex_ynison"
     "zvuk_music"

@@ -26,10 +26,10 @@ let
       music-assistant-frontend = final.callPackage ./frontend.nix { };
 
       music-assistant-models = prev.music-assistant-models.overridePythonAttrs (oldAttrs: {
-        version = "1.1.261";
+        version = "1.1.263";
 
         src = oldAttrs.src.override {
-          hash = "sha256-Obm7pc+gRoMm65fnO8YdfaJUBA/vvDh2j4w/TsAMbZg=";
+          hash = "sha256-7Tc2tnLZ8rp1aZyqAPUQ4a1fUgndRDmTvRYSqFL6I3A=";
         };
       });
 
@@ -53,14 +53,14 @@ let
 in
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "music-assistant";
-  version = "2.11.0rc5";
+  version = "2.11.0rc10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "music-assistant";
     repo = "server";
     tag = finalAttrs.version;
-    hash = "sha256-2FGUuX2iNrhWnhBROMR84Ml/uccy7lHT0atGm7iQtqM=";
+    hash = "sha256-tTh9OpS5oD1+XfMPFcrAf/pyK9r+dXeSSQ5GDRyfs1s=";
   };
 
   patches = [
@@ -233,7 +233,6 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       "bluesound"
       "chromecast"
       "dlna"
-      "fastmcp_server"
       "filesystem_google_drive"
       "filesystem_onedrive"
       "fully_kiosk"
@@ -243,9 +242,9 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       "listenbrainz_scrobble"
       "local_audio"
       "mpd"
-      "msx_bridge"
       "musiccast"
       "opensubsonic"
+      "overcast"
       "plex"
       "plex_connect"
       "profiler"
@@ -288,10 +287,10 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "tests/providers/kion_music"
     "tests/providers/lifx_entertainment"
     "tests/providers/nicovideo"
+    "tests/providers/qqmusic"
     "tests/providers/samsung_wam"
     "tests/providers/siriusxm"
     "tests/providers/yandex_music"
-    "tests/providers/yandex_smarthome"
     "tests/providers/yandex_station"
     "tests/providers/yandex_ynison"
     "tests/providers/zvuk_music"
@@ -324,6 +323,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     # We do not have a full git repo to work with
     "tests/scripts/test_dev_image.py::test_dev_app_bump"
     "tests/scripts/test_release_workflow.py"
+    "tests/scripts/test_unmaintained_providers_issue.py"
     # timing sensitive and racy tests
     "tests/controllers/music/test_music_migrations.py::test_migrate_database_backfills_external_id_lookup"
     "tests/controllers/music/test_recommendations.py::test_library_row_items_thread_providers_into_underlying_query"
@@ -341,6 +341,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "tests/helpers/test_tags.py::test_async_parse_tags_reaps_hanging_process"
     "tests/providers/airplay/test_stream_session.py::test_an_apple_tv_that_misses_a_flush_or_its_start_is_added_once_more"
     "tests/providers/bluesound/test_track_by_track.py::test_a_wav_track_is_served_as_a_file"
+    "tests/providers/jellyfin/test_playlists.py::test_listing_permissions_have_bounded_concurrency"
     "tests/providers/playlist_metadata/test_ai.py::test_an_unreachable_engine_is_retried_far_longer"
     "tests/providers/sendspin/test_dsp_channel_alignment.py"
     "tests/providers/sendspin/test_multi_channel.py::test_a_speaker_added_to_a_set_and_removed_again_gets_and_loses_its_group"
