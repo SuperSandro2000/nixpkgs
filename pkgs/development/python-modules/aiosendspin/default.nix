@@ -15,7 +15,6 @@
   mashumaro,
   noiseprotocol,
   numpy,
-  orjson,
   pillow,
   soxr,
   zeroconf,
@@ -34,14 +33,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiosendspin";
-  version = "13.0.0";
+  version = "14.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Sendspin";
     repo = "aiosendspin";
     tag = finalAttrs.version;
-    hash = "sha256-CR5zgUtcgB8gm72aw2yiLFapIYtrLzwYeJUHUZWWl80=";
+    hash = "sha256-2Y7gIzLn71drgKVz6GppbDW82BCOhH5eoZmkf/wsVzY=";
   };
 
   postPatch = ''
@@ -64,7 +63,6 @@ buildPythonPackage (finalAttrs: {
     cryptography
     mashumaro
     noiseprotocol
-    orjson
     zeroconf
   ];
 
