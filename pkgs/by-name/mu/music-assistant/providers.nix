@@ -1,7 +1,7 @@
 # Do not edit manually, run ./update-providers.py
 
 {
-  version = "2.11.0rc10";
+  version = "2.11.0";
   builtinProviders = [
     "builtin"
     "coverartarchive"
@@ -170,8 +170,6 @@
       ps: with ps; [
         aiojellyfin
       ];
-    kion_music = _: [
-    ]; # missing yandex-music
     lastfm_recommendations = _: [
     ];
     lastfm_scrobble =
@@ -436,7 +434,6 @@
     "genius_lyrics"
     "hue_entertainment"
     "ibroadcast"
-    "kion_music"
     "lifx_entertainment"
     "nicovideo"
     "qqmusic"
