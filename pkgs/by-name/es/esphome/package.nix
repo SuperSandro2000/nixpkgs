@@ -20,14 +20,14 @@ let
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "esphome";
-  version = "2026.11.3";
+  version = "2026.12.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "esphome";
     repo = "esphome";
     tag = finalAttrs.version;
-    hash = "sha256-Dpcwsl1jL5xEO6DbEXox2DvwvWSKWv8MCpuc+yajNoc=";
+    hash = "sha256-lCM/ENlw7ti8j0NgpowTOXdKS6liehWdOk6tz24F6UQ=";
   };
 
   patches = [
@@ -195,6 +195,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "tests/unit_tests/test_main.py::test_upload_using_esptool_arduino_toolchain"
     # we are not always on apple silicon
     "tests/unit_tests/test_platformio_pch_script.py::test_pch_script_gcc10_wrapper_on_apple_silicon"
+    # venv cannot be created
+    "tests/script/test_setup.py::test_environment_ready_against_real_interpreter"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # OSError: No username set in the environment
