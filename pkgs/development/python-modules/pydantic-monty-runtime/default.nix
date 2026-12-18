@@ -12,15 +12,6 @@ buildPythonPackage (finalAttrs: {
   inherit (pydantic-monty_1) version src;
   pyproject = true;
 
-  # `&mut Box<[T; N]>` is not `IntoIterator` with the packaged Rust,
-  # although upstream declares `rust-version = "1.96"`
-  postPatch = ''
-    substituteInPlace ../monty/src/modules/json/string_cache.rs \
-      --replace-fail \
-        "for entry in &mut inner.entries {" \
-        "for entry in inner.entries.iter_mut() {"
-  '';
-
   cargoRoot = "../..";
   sourceRoot = "${finalAttrs.src.name}/crates/monty-runtime";
 
@@ -32,7 +23,7 @@ buildPythonPackage (finalAttrs: {
       cargoRoot
       sourceRoot
       ;
-    hash = "sha256-kcL0aZ3U8ENQULVP3QBsQhBm+wSodLk0r3hw7HutubU=";
+    hash = "sha256-QpIaDsQtRFyZcDHv49U2OIC/WBRwFIUa1aKoUCXWv78=";
   };
 
   # The workspace root is outside of `sourceRoot`, hence not writable
