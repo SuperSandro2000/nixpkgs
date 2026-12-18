@@ -28,14 +28,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fastmcp";
-  version = "4.1.3";
+  version = "4.1.8";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PrefectHQ";
     repo = "fastmcp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-33EHBcZmyWgl+DZLIkVviz5CV2zaexs2lGZVdmsl2nI=";
+    hash = "sha256-KtPRZK92/D1x0hoVtnddrjXB8k3p28FgZtN55a35XeU=";
   };
 
   postPatch = ''
