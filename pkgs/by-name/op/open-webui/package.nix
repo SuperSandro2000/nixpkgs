@@ -17,11 +17,13 @@ let
     hash = "sha256-/IK67evmZbD0R9isf3B8T1B54OPb8uJM7X81e1fM2EA=";
   };
 
-  # we need datasets_3 for SpeechT5 embeddings
-  datasets = python3Packages.datasets_3;
-  colbert-ai = python3Packages.colbert-ai.override {
-    inherit datasets;
-  };
+  python3Packages' = python3Packages.overrideScope (final: prev: {
+    colbert-ai = python3Packages.colbert-ai.override {
+      datasets = prev.datasets_3;
+    };
+
+    pydantic-monty = prev.pydantic-monty_1;
+  });
 
   frontend = buildNpmPackage rec {
     pname = "open-webui-frontend";
@@ -65,7 +67,7 @@ let
     '';
   };
 in
-python3Packages.buildPythonApplication (finalAttrs: {
+python3Packages'.buildPythonApplication (finalAttrs: {
   inherit pname version src;
   pyproject = true;
 
@@ -82,7 +84,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   pythonRelaxDeps = true;
 
   dependencies =
-    with python3Packages;
+    with python3Packages';
     [
       accelerate
       aiodns
@@ -107,8 +109,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
       chardet
       chromadb
       cryptography
-      datasets
-      datasets
+      # overrideScope cannot be used for datasets, as that breaks accelerate's tests
+      datasets_3
       ddgs
       einops
       fastapi
