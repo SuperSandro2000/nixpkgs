@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pydantic-monty";
-  version = "1.1.0";
+  version = "1.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pydantic";
     repo = "monty";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FqJIkEVmKeDWQyb/yrJ0+/2tZ1kCNe2Xc4r9UPgQptU=";
+    hash = "sha256-vF9QwFyJXpxWPvlonnJnd83Wfk4Z4y2f+nWGm6x+MEU=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/packages/pydantic-monty";
