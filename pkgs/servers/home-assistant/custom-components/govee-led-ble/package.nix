@@ -5,6 +5,7 @@
   buildHomeAssistantComponent,
   fetchNpmDeps,
   fetchFromGitHub,
+  gitMinimal,
   homeassistant,
   kaitai-struct-compiler,
   kaitaistruct,
@@ -19,13 +20,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "teh-hippo";
   domain = "ha_govee_led_ble";
-  version = "8.0.0-rc.77";
+  version = "9.0.0-rc.6";
 
   src = fetchFromGitHub {
     inherit (finalAttrs) owner;
     repo = "ha-govee-led-ble";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-G6M+uMLBaAd2wHFO5ZHIUSb6KmKdOhZl05r4kj+YVyg=";
+    hash = "sha256-8U/wtwIbobCwXQzuilQ1wxpgBvN0TVpIkdL9x9rDXeg=";
   };
 
   postPatch = ''
@@ -35,18 +36,15 @@ buildHomeAssistantComponent (finalAttrs: {
       --replace-fail '[[ "$$actual" == "v$$expected" ]]' '[[ "$$actual" =~ ^v$$expected\.[0-9]+$$ ]]'
     substituteInPlace scripts/generate-frontend.sh \
       --replace-fail '[[ "$actual_node" != "v$expected_node" ]]' '[[ ! "$actual_node" =~ ^v$expected_node\.[0-9]+$ ]]'
-    substituteInPlace tests/test_build.py \
-      --replace-fail "/usr/bin/make" "make"
-    # Home Assistant 2026.12 deprecates treating DeviceInfo as a dictionary.
-    substituteInPlace tests/test_coordinator.py \
-      --replace-fail '.device_info' '.device_info.as_dict()'
+      substituteInPlace scripts/generate-kaitai.sh \
+        --replace-fail "uv run --no-sync " ""
   '';
 
   npmRoot = "frontend";
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src;
     sourceRoot = "${finalAttrs.src.name}/frontend";
-    hash = "sha256-ezcAvlkdoXNVnuuySTM1rnzI12xBtas8k4k2+/UiQds=";
+    hash = "sha256-oCRB580LRACKnbkY+tP1rTX04/reUaQjsX0dF0SIGbk=";
   };
 
   nativeBuildInputs = [
@@ -71,10 +69,10 @@ buildHomeAssistantComponent (finalAttrs: {
   ++ pytest-homeassistant.optional-dependencies.bluetooth;
 
   disabledTestPaths = [
-    # we have no git repo
-    "tests/test_build.py"
-    "tests/test_release_workflows.py"
-    "tests/test_repository_boundaries.py"
+    # require git
+    "tests/tools/test_scene_catalogue.py::test_script_asks_once_per_committed_catalogue_and_reports_change"
+    "tests/tools/test_scene_catalogue.py::test_script_fails_every_other_sku_still_runs_and_nothing_is_proposed"
+    "tests/tools/test_scene_catalogue.py::test_script_refuses_when_nothing_is_committed"
   ];
 
   meta = {
