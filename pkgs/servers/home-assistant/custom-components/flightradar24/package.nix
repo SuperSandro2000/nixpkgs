@@ -37,6 +37,8 @@ buildHomeAssistantComponent (finalAttrs: {
     pytestCheckHook
   ];
 
+  passthru.entrypoint = "flightradar24-card.js";
+
   meta = {
     description = "Flightradar24 integration for Home Assistant";
     homepage = "https://github.com/AlexandrErohin/home-assistant-flightradar24";
