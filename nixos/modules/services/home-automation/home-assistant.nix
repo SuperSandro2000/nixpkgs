@@ -142,10 +142,24 @@ let
 
   # Create parts of the lovelace config that reference lovelace modules as resources
   customLovelaceModulesResources = {
-    lovelace.resources = map (card: {
-      url = "/local/nixos-lovelace-modules/${card.entrypoint or (card.pname + ".js")}?${card.version}";
-      type = "module";
-    }) cfg.customLovelaceModules;
+    lovelace.resources =
+      let
+        mkResource = entrypoint: version: {
+          url = "/local/nixos-lovelace-modules/${entrypoint}?${version}";
+          type = "module";
+        };
+      in
+      lib.concatMap (
+        card:
+        map (
+          entrypoint:
+          lib.warnIf (card ? entrypoint)
+            "${card.pname} uses legacy passthru.entrypoint, rename it to passthru.entrypoints"
+            mkResource
+            entrypoint
+            card.version
+        ) (card.entrypoints or [ card.entrypoint or (card.pname + ".js") ])
+      ) cfg.customLovelaceModules;
   };
 
   # Create a directory that holds all lovelace themes
