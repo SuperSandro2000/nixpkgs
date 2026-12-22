@@ -20,13 +20,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "teh-hippo";
   domain = "ha_govee_led_ble";
-  version = "9.0.0-rc.6";
+  version = "10.0.0-rc.2";
 
   src = fetchFromGitHub {
     inherit (finalAttrs) owner;
     repo = "ha-govee-led-ble";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8U/wtwIbobCwXQzuilQ1wxpgBvN0TVpIkdL9x9rDXeg=";
+    hash = "sha256-58dv+VwgBvMv6VA4xoEcN2bXUXwQEVs2hgJVAhUwaj8=";
   };
 
   postPatch = ''
@@ -44,7 +44,7 @@ buildHomeAssistantComponent (finalAttrs: {
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src;
     sourceRoot = "${finalAttrs.src.name}/frontend";
-    hash = "sha256-oCRB580LRACKnbkY+tP1rTX04/reUaQjsX0dF0SIGbk=";
+    hash = "sha256-fxwdNkhgISykbyAiVQL1IS4ajLskdn609TIJJbOIcaQ=";
   };
 
   nativeBuildInputs = [
