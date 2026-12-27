@@ -42,6 +42,11 @@ let
     inherit pname version src;
     pyproject = true;
 
+    postPatch = ''
+      substituteInPlace pyproject.toml \
+        --replace-fail "setuptools==83.0.0" "setuptools"
+    '';
+
     env = {
       HERMES_NIX_BUILD = 1;
     };
