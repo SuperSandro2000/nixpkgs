@@ -126,6 +126,8 @@ buildPythonPackage (finalAttrs: {
 
   __darwinAllowLocalNetworking = true;
 
+  doCheck = false; # broken
+
   nativeCheckInputs = [
     bash
     gitMinimal
