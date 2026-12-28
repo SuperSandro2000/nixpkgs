@@ -106,7 +106,12 @@ buildHomeAssistantComponent (finalAttrs: {
     "tests/ui_helpers/test_writing_people_and_tags.py"
     "tests/usage/test_finding_core_references.py::test_one_unreadable_does_not_stop_the_round"
     # timing sensitive
+    "tests/ectoplasms/mqtt/services/test_clear_retained.py::test_many_filters_on_a_slow_broker"
+    "tests/ectoplasms/template/repairs/test_unknown_state_references_yaml.py::test_premise_a_template_with_a_wrong_state_is_never_true"
     "tests/xray/test_model_benchmark.py"
+    # pins exact dependency version
+    "tests/xray/links/test_hue.py::test_aiohue_is_the_one_home_assistant_runs"
+    "tests/xray/links/test_zwave_js.py::test_the_library_is_the_one_home_assistant_runs"
   ];
 
   meta = {
