@@ -763,9 +763,15 @@ in
           locations."/" = {
             proxyPass = "http://${cfg.settings.listen_addr}";
             proxyWebsockets = true;
-            extraConfig = ''
-              keepalive_timeout 0;
-              proxy_buffering off;
+            extraConfig = /* nginx */ ''
+              keepalive_requests          100000;
+              keepalive_timeout           160s;
+              proxy_buffering             off;
+              proxy_connect_timeout       75;
+              proxy_ignore_client_abort   on;
+              proxy_read_timeout          900s;
+              proxy_send_timeout          600;
+              send_timeout                600;
             '';
           };
         };
